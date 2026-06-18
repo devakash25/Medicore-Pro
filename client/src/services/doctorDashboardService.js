@@ -1,4 +1,6 @@
-const BASE_URL = "http://localhost:5000/api/appointments";
+import API_URL from "../config/api";
+
+const BASE_URL = `${API_URL}/appointments`;
 
 // GET doctor appointments
 export const getDoctorAppointments = async (token) => {

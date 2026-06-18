@@ -1,6 +1,8 @@
+import API_URL from "../config/api";
+
 export const getAnalytics = async (token) => {
   const res = await fetch(
-    "http://localhost:5000/api/admin/analytics",
+    `${API_URL}/admin/analytics`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

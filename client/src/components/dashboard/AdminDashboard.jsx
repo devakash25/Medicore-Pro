@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import API_URL from "../../config/api";
 
 const AdminDashboard = () => {
   const [analytics, setAnalytics] = useState({});
@@ -16,17 +17,17 @@ const AdminDashboard = () => {
   const fetchData = async () => {
     try {
       const [aRes, uRes, dRes] = await Promise.all([
-        fetch("http://localhost:5000/api/admin/analytics", {
+        fetch(`${API_URL}/admin/analytics`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         }),
-        fetch("http://localhost:5000/api/admin/users", {
+        fetch(`${API_URL}/admin/users`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         }),
-        fetch("http://localhost:5000/api/doctors"),
+        fetch(`${API_URL}/doctors`),
       ]);
 
       const analyticsData = await aRes.json();
@@ -50,7 +51,7 @@ const AdminDashboard = () => {
 
     try {
       await fetch(
-        "http://localhost:5000/api/admin/add-doctor",
+        `${API_URL}/admin/add-doctor`,
         {
           method: "POST",
           headers: {
@@ -76,7 +77,7 @@ const AdminDashboard = () => {
   const deleteDoctor = async (id) => {
     try {
       await fetch(
-        `http://localhost:5000/api/admin/delete-doctor/${id}`,
+        `${API_URL}/admin/delete-doctor/${id}`,
         {
           method: "DELETE",
           headers: {

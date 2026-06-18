@@ -1,5 +1,7 @@
+import API_URL from "../config/api";
+
 export const getDoctors = async () => {
-  const res = await fetch("http://localhost:5000/api/doctors");
+  const res = await fetch(`${API_URL}/doctors`);
 
   if (!res.ok) {
     throw new Error("Failed to fetch doctors");

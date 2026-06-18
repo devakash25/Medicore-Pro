@@ -1,6 +1,8 @@
+import API_URL from "../config/api";
+
 export const getProfile = async (token) => {
   const res = await fetch(
-    "http://localhost:5000/api/users/profile",
+    `${API_URL}/users/profile`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

@@ -1,4 +1,6 @@
-const BASE_URL = "http://localhost:5000/api";
+import API_URL from "../config/api";
+
+const BASE_URL = API_URL;
 
 export const getUserAppointments = async (token) => {
   const res = await fetch(`${BASE_URL}/appointments/user`, {

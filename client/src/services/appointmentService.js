@@ -1,10 +1,11 @@
+import API_URL from "../config/api";
 export const bookAppointment = async (data, token) => {
   const user = JSON.parse(
     localStorage.getItem("user")
   );
 
   const res = await fetch(
-    "http://localhost:5000/api/appointments/book",
+    `${API_URL}/appointments/book`,
     {
       method: "POST",
       headers: {
@@ -37,7 +38,7 @@ export const cancelAppointment = async (
   token
 ) => {
   const res = await fetch(
-    `http://localhost:5000/api/appointments/${id}`,
+    `${API_URL}/appointments/${id}`,
     {
       method: "DELETE",
       headers: {
@@ -62,7 +63,7 @@ export const rescheduleAppointment =
     token
   ) => {
     const res = await fetch(
-      `http://localhost:5000/api/appointments/reschedule/${id}`,
+      `${API_URL}/appointments/reschedule/${id}`,
       {
         method: "PUT",
         headers: {

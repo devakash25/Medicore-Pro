@@ -1,7 +1,7 @@
+import API_URL from "../config/api";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
 import DoctorCard from "../components/doctors/DoctorCard";
 
 const Doctors = () => {
@@ -28,9 +28,7 @@ const Doctors = () => {
     try {
       setLoading(true);
 
-      const res = await axios.get(
-        "http://localhost:5000/api/doctors"
-      );
+      const res = await axios.get(`${API_URL}/doctors`);
 
       setDoctors(res.data);
       setFilteredDoctors(res.data);
