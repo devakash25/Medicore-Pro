@@ -3,6 +3,36 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import API_URL from "../../config/api";
 
+const demoAccounts = [
+  {
+    role: "admin",
+    label: "Admin",
+    email: "admin@medicare.com",
+    password: "admin123",
+    color: "bg-red-50 border-red-200 text-red-700",
+    badge: "bg-red-100 text-red-700",
+    btn: "bg-red-600 hover:bg-red-700",
+  },
+  {
+    role: "doctor",
+    label: "Doctor",
+    email: "doctor@medicare.com",
+    password: "doc123",
+    color: "bg-emerald-50 border-emerald-200 text-emerald-700",
+    badge: "bg-emerald-100 text-emerald-700",
+    btn: "bg-emerald-600 hover:bg-emerald-700",
+  },
+  {
+    role: "patient",
+    label: "Patient",
+    email: "patient@medicare.com",
+    password: "patient123",
+    color: "bg-blue-50 border-blue-200 text-blue-700",
+    badge: "bg-blue-100 text-blue-700",
+    btn: "bg-blue-600 hover:bg-blue-700",
+  },
+];
+
 const Login = () => {
   const navigate = useNavigate();
 
@@ -31,18 +61,13 @@ const Login = () => {
         form
       );
 
-      // Save JWT token
       localStorage.setItem("token", res.data.token);
-
-      // Save user data (optional)
       localStorage.setItem(
         "user",
         JSON.stringify(res.data.user)
       );
 
       alert("Login Successful ✅");
-
-      // Redirect to dashboard
       navigate("/");
     } catch (err) {
       alert(
@@ -54,8 +79,36 @@ const Login = () => {
     }
   };
 
+  const handleDemoLogin = async (account) => {
+    try {
+      setLoading(true);
+      setForm({ email: account.email, password: account.password });
+
+      const res = await axios.post(`${API_URL}/auth/login`, {
+        email: account.email,
+        password: account.password,
+      });
+
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem(
+        "user",
+        JSON.stringify(res.data.user)
+      );
+
+      alert(`Logged in as ${account.label} ✅`);
+      navigate("/");
+    } catch (err) {
+      alert(
+        err.response?.data?.message ||
+          `${account.label} demo login failed ❌\nMake sure the demo account exists in the database.`
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4 py-10">
       <div className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
         <h2 className="text-3xl font-bold text-center mb-2">
           Welcome Back
@@ -104,6 +157,38 @@ const Login = () => {
             Register
           </span>
         </p>
+      </div>
+
+      {/* Demo Login Section */}
+      <div className="w-full max-w-md mt-6 space-y-3">
+        <p className="text-center text-sm font-medium text-gray-500 mb-3">
+          Quick Demo Access
+        </p>
+        {demoAccounts.map((account) => (
+          <div
+            key={account.role}
+            className={`flex items-center justify-between p-4 rounded-xl border ${account.color}`}
+          >
+            <div className="flex items-center gap-3">
+              <span
+                className={`text-xs font-semibold px-2.5 py-1 rounded-full ${account.badge}`}
+              >
+                {account.label}
+              </span>
+              <div className="text-sm">
+                <p className="font-medium">{account.email}</p>
+                <p className="opacity-70 text-xs">{account.password}</p>
+              </div>
+            </div>
+            <button
+              onClick={() => handleDemoLogin(account)}
+              disabled={loading}
+              className={`text-white text-sm font-medium px-4 py-2 rounded-lg transition ${account.btn}`}
+            >
+              {loading ? "..." : "Login"}
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   );
