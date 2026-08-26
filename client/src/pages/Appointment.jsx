@@ -8,8 +8,11 @@ const Appointment = () => {
   const navigate = useNavigate();
   const [doctors, setDoctors] = useState([]);
   const [doctorId, setDoctorId] = useState("");
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
+  const [date, setDate] = useState(() => {
+    const today = new Date();
+    return today.toISOString().split("T")[0];
+  });
+  const [time, setTime] = useState("10:00");
   const [reason, setReason] = useState("");
   const [loading, setLoading] = useState(false);
 

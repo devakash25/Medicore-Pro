@@ -1,9 +1,5 @@
 import API_URL from "../config/api";
 export const bookAppointment = async (data, token) => {
-  const user = JSON.parse(
-    localStorage.getItem("user")
-  );
-
   const res = await fetch(
     `${API_URL}/appointments/book`,
     {
@@ -13,7 +9,6 @@ export const bookAppointment = async (data, token) => {
         Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
-        userId: user._id,
         doctorId: data.doctorId,
         date: data.date,
         time: data.time,
