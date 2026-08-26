@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { bookAppointment } from "../services/appointmentService";
 import { getDoctors } from "../services/doctorService";
 import { toast } from "react-toastify";
 
 const Appointment = () => {
+  const navigate = useNavigate();
   const [doctors, setDoctors] = useState([]);
   const [doctorId, setDoctorId] = useState("");
   const [date, setDate] = useState("");
@@ -76,13 +78,11 @@ const Appointment = () => {
         "Appointment booked successfully 🎉"
       );
 
-      setDate("");
-      setTime("");
-      setReason("");
-
       localStorage.removeItem(
         "selectedDoctor"
       );
+
+      navigate("/dashboard");
     } catch (error) {
       console.log(error);
 
@@ -244,6 +244,7 @@ const Appointment = () => {
                   <input
                     type="date"
                     value={date}
+                    min={new Date().toISOString().split("T")[0]}
                     onChange={(e) =>
                       setDate(e.target.value)
                     }
