@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
 
@@ -25,14 +26,12 @@ app.use(cors({
 app.use(express.json());
 
 // =====================
-// TEST ROUTE
+// STATIC FILES (React Build)
 // =====================
-app.get("/", (req, res) => {
-  res.send("Backend Running 🚀");
-});
+app.use(express.static(path.join(__dirname, "../client/dist")));
 
 // =====================
-// ROUTES
+// API ROUTES
 // =====================
 console.log("APPOINTMENT ROUTES LOADED");
 app.use("/api/appointments", appointmentRoutes);
@@ -40,6 +39,13 @@ app.use("/api/doctors", doctorRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/users", userRoutes);
+
+// =====================
+// CATCH-ALL: Serve React App
+// =====================
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "../client/dist/index.html"));
+});
 
 // =====================
 // DB CONNECTION
