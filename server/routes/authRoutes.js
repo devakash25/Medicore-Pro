@@ -14,6 +14,7 @@ router.post("/register", async (req, res) => {
       email,
       password,
       role,
+      specialization,
     } = req.body;
 
     const existingUser =
@@ -33,6 +34,7 @@ router.post("/register", async (req, res) => {
       email,
       password: hashedPassword,
       role,
+      specialization,
     });
 
     res.status(201).json({

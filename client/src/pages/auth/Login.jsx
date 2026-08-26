@@ -7,6 +7,7 @@ const demoAccounts = [
   {
     role: "admin",
     label: "Admin",
+    name: "Super Admin",
     email: "admin@medicare.com",
     password: "admin123",
     color: "bg-red-50 border-red-200 text-red-700",
@@ -16,8 +17,10 @@ const demoAccounts = [
   {
     role: "doctor",
     label: "Doctor",
+    name: "Dr. Demo User",
     email: "doctor@medicare.com",
     password: "doc123",
+    specialization: "General Physician",
     color: "bg-emerald-50 border-emerald-200 text-emerald-700",
     badge: "bg-emerald-100 text-emerald-700",
     btn: "bg-emerald-600 hover:bg-emerald-700",
@@ -25,6 +28,7 @@ const demoAccounts = [
   {
     role: "patient",
     label: "Patient",
+    name: "Patient Demo",
     email: "patient@medicare.com",
     password: "patient123",
     color: "bg-blue-50 border-blue-200 text-blue-700",
@@ -84,10 +88,29 @@ const Login = () => {
       setLoading(true);
       setForm({ email: account.email, password: account.password });
 
-      const res = await axios.post(`${API_URL}/auth/login`, {
-        email: account.email,
-        password: account.password,
-      });
+      let res;
+      try {
+        res = await axios.post(`${API_URL}/auth/login`, {
+          email: account.email,
+          password: account.password,
+        });
+      } catch (loginErr) {
+        if (loginErr.response?.data?.message === "User not found") {
+          await axios.post(`${API_URL}/auth/register`, {
+            name: account.name,
+            email: account.email,
+            password: account.password,
+            role: account.role,
+            specialization: account.specialization,
+          });
+          res = await axios.post(`${API_URL}/auth/login`, {
+            email: account.email,
+            password: account.password,
+          });
+        } else {
+          throw loginErr;
+        }
+      }
 
       localStorage.setItem("token", res.data.token);
       localStorage.setItem(
@@ -100,7 +123,7 @@ const Login = () => {
     } catch (err) {
       alert(
         err.response?.data?.message ||
-          `${account.label} demo login failed ❌\nMake sure the demo account exists in the database.`
+          `${account.label} demo login failed ❌`
       );
     } finally {
       setLoading(false);
