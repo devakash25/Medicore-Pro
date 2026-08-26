@@ -20,7 +20,7 @@ const Profile = () => {
     };
 
     fetchProfile();
-  }, []);
+  }, [token]);
 
   if (!profile) {
     return (

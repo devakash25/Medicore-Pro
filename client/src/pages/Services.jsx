@@ -1,10 +1,11 @@
-{services.map((service, index) => (
-  <motion.div
-    key={service.title}
-    whileHover={{ scale: 1.05 }}
-    className="bg-white p-6 rounded-2xl shadow-md"
-  >
-    ...
-  </motion.div>
-))}
+import ServicesSection from "../components/sections/Services";
+
+const Services = () => {
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <ServicesSection />
+    </div>
+  );
+};
+
 export default Services;

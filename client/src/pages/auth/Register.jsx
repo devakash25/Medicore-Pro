@@ -28,7 +28,7 @@ const Register = () => {
     try {
       setLoading(true);
 
-      const res = await axios.post(
+      await axios.post(
         `${API_URL}/auth/register`,
         form
       );

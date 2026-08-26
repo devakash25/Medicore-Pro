@@ -16,14 +16,6 @@ const Doctors = () => {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchDoctors();
-  }, []);
-
-  useEffect(() => {
-    filterDoctors();
-  }, [searchTerm, specialization, doctors]);
-
   const fetchDoctors = async () => {
     try {
       setLoading(true);
@@ -39,7 +31,11 @@ const Doctors = () => {
     }
   };
 
-  const filterDoctors = () => {
+  useEffect(() => {
+    fetchDoctors();
+  }, []);
+
+  useEffect(() => {
     let filtered = doctors;
 
     if (searchTerm) {
@@ -58,7 +54,7 @@ const Doctors = () => {
     }
 
     setFilteredDoctors(filtered);
-  };
+  }, [searchTerm, specialization, doctors]);
 
   const handleBook = (doctor) => {
     localStorage.setItem(
